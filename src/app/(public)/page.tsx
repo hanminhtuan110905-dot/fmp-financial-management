@@ -12,7 +12,7 @@ export default function Home() {
       <section className="fmp-landing-hero">
         <div className="landing-copy">
           <p className="landing-eyebrow">FMP · QUẢN LÝ TÀI CHÍNH DOANH NGHIỆP</p>
-          <h1>Kiểm soát dòng tiền.<br />Rõ từng quyết định.</h1>
+          <h1>Kiểm soát dòng tiền<br />Rõ từng quyết định</h1>
           <p className="landing-lead">Từ lập phiếu, duyệt độc lập đến ghi sổ — mọi khoản thu chi đều có thể tra cứu trong một quy trình rõ ràng.</p>
           <div className="hero-actions">
             <a className="action" href="#quy-trinh">Khám phá FMP</a>
@@ -60,7 +60,7 @@ export default function Home() {
         </div>
         <div className="process-copy">
           <p className="landing-eyebrow">TỪ ĐỀ NGHỊ ĐẾN GHI SỔ</p>
-          <h2>Một quy trình.<br />Mọi khoản chi.</h2>
+          <h2>Một quy trình<br />Mọi khoản chi</h2>
           <ol>{steps.map(([number, title, description]) => (
             <li key={number}><span>{number}</span><div><strong>{title}</strong><p>{description}</p></div></li>
           ))}</ol>
@@ -70,7 +70,7 @@ export default function Home() {
       <section className="landing-closing">
         <div>
           <p className="landing-eyebrow">BÁO CÁO &amp; SỔ CÁI</p>
-          <h2>Số liệu nằm trong tầm mắt.</h2>
+          <h2>Số liệu nằm trong tầm mắt</h2>
           <p>Tra cứu theo thời gian và chi nhánh, xem phát sinh trong kỳ và số dư lũy kế từ sổ cái.</p>
           <Link className="action" href="/login">Đăng nhập hệ thống</Link>
         </div>
