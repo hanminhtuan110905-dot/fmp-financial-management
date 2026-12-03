@@ -1,0 +1,44 @@
+name: FMP demo integration
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: fmp_test
+          POSTGRES_PASSWORD: ci-local-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: fmp_test
+      PGUSER: postgres
+      PGPASSWORD: ci-local-only
+      FMP_DEMO_ADMIN_PASSWORD: ephemeral-ci-admin
+      FMP_DEMO_MAKER_PASSWORD: ephemeral-ci-maker
+      FMP_DEMO_CHECKER_PASSWORD: ephemeral-ci-checker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint && npm run build
+      - run: |
+          node scripts/migrate.mjs
+          node scripts/migrate.mjs
+          node scripts/seed-demo-users.mjs --test-db
+          node scripts/seed-opening.mjs --test-db
+          npm start -- --hostname 127.0.0.1 > /tmp/fmp-server.log 2>&1 &
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/api/health
+          node scripts/check-demo-http.mjs
+      - name: Restore into isolated database and compare ledger
+        run: |
+          docker exec -e PGPASSWORD="$PGPASSWORD" ${{ job.services.postgres.id }} pg_dump -U postgres -Fc fmp_test > /tmp/fmp.dump
+          createdb fmp_restore
+          docker exec -i -e PGPASSWORD="$PGPASSWORD" ${{ job.services.postgres.id }} pg_restore -U postgres --exit-on-error -d fmp_restore < /tmp/fmp.dump
+          query="SELECT j.source_type,j.source_key,a.code,l.debit,l.credit FROM journal_entries j JOIN journal_lines l ON l.journal_id=j.id JOIN ledger_accounts a ON a.id=l.account_id ORDER BY j.id,l.id"
+          diff <(psql -XAtc "$query") <(psql -XAtd fmp_restore -c "$query")

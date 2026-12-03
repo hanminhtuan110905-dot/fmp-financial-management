@@ -1,0 +1,34 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "seed:users": "node --env-file=.env.local scripts/seed-demo-users.mjs",
+    "seed:opening": "node --env-file=.env.local scripts/seed-opening.mjs",
+    "verify:ledger": "node --env-file=.env.local scripts/verify-ledger.mjs",
+    "verify:concurrency": "node --env-file=.env.local scripts/verify-concurrency.mjs",
+    "seed:demo": "node --env-file=.env.local scripts/seed-volume.mjs",
+    "seed:load": "node --env-file=.env.local scripts/seed-volume.mjs --load",
+    "setup:demo": "node --env-file=.env.local scripts/setup-demo.mjs",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5"
+  }
+}
