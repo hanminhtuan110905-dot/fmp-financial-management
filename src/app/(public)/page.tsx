@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DecisionSimulator from "./DecisionSimulator";
 
 const steps = [
   ["01", "Lập và gửi phiếu", "Người lập ghi nội dung, số tiền và gửi chứng từ vào quy trình duyệt."],
@@ -11,41 +12,22 @@ export default function Home() {
     <>
       <section className="fmp-landing-hero">
         <div className="landing-copy">
-          <p className="landing-eyebrow">FMP · QUẢN LÝ TÀI CHÍNH DOANH NGHIỆP</p>
-          <h1>Kiểm soát dòng tiền<br />Rõ từng quyết định</h1>
-          <p className="landing-lead">Từ lập phiếu, duyệt độc lập đến ghi sổ — mọi khoản thu chi đều có thể tra cứu trong một quy trình rõ ràng.</p>
+          <p className="landing-eyebrow">FMP / QUYẾT ĐỊNH CHI TIỀN</p>
+          <h1>Hôm nay duyệt<br /><span>Ngày mai ra sao?</span></h1>
+          <p className="landing-lead">Một khoản chi có thể hợp lệ hôm nay, nhưng khiến dòng tiền thiếu hụt tuần sau. Thử đổi số tiền và ngày chi để nhìn thấy tác động trước khi quyết định.</p>
           <div className="hero-actions">
-            <a className="action" href="#quy-trinh">Khám phá FMP</a>
-            <Link className="action-secondary" href="/about">Tìm hiểu thêm</Link>
+            <a className="action" href="#thu-duyet">Thử duyệt một khoản chi <span aria-hidden="true">↗</span></a>
+            <a className="action-secondary" href="#quy-trinh">Xem quy trình</a>
           </div>
-          <span className="landing-note">Bản giới thiệu hệ thống quản lý tài chính nội bộ</span>
+          <span className="landing-note">Một tình huống giả lập · Không cần đăng nhập</span>
         </div>
-        <div className="landing-product" aria-label="Minh họa giao diện FMP">
-          <div className="product-window">
-            <div className="product-sidebar"><strong>FMP</strong><span className="product-current">Tổng quan</span><span>Chứng từ</span><span>Sổ cái</span><span>Báo cáo</span></div>
-            <div className="product-main">
-              <div className="product-heading"><strong>Tổng quan tài chính</strong><small>Minh họa giao diện</small></div>
-              <div className="product-stats">
-                <div><small>Chứng từ</small><strong>Danh sách phiếu</strong></div>
-                <div><small>Quy trình</small><strong>Lập → Duyệt</strong></div>
-                <div><small>Sổ cái</small><strong>Tra cứu bút toán</strong></div>
-              </div>
-              <div className="product-table">
-                <div className="product-table-head"><span>Mã phiếu</span><span>Chi nhánh</span><span>Trạng thái</span></div>
-                <div><span>HN-PC-2026-010003</span><span>Hà Nội</span><span>Chờ duyệt</span></div>
-                <div><span>HN-PT-2026-010002</span><span>Hà Nội</span><span>Đã ghi sổ</span></div>
-                <div><span>HN-PC-2026-010001</span><span>Hà Nội</span><span>Đã ghi sổ</span></div>
-              </div>
-            </div>
-          </div>
-          <div className="product-slip"><small>CHỨNG TỪ CẦN DUYỆT</small><strong>Phiếu chi · Hà Nội</strong><span>Người lập gửi phiếu → Người duyệt kiểm tra → Ghi sổ</span></div>
-        </div>
+        <DecisionSimulator />
       </section>
 
       <section className="landing-benefits" aria-label="Điểm nổi bật">
-        <div><strong>Phân quyền rõ ràng</strong><p>Vai trò lập phiếu và duyệt phiếu được tách biệt.</p></div>
-        <div><strong>Kiểm soát trước khi chi</strong><p>Kiểm tra nguồn tiền trước khi ghi nhận khoản chi.</p></div>
-        <div><strong>Sổ cái minh bạch</strong><p>Theo dõi bút toán và lịch sử xử lý theo chi nhánh.</p></div>
+        <div><span>01 / QUY TRÌNH</span><strong>Người lập ≠ người duyệt</strong><p>Vai trò lập phiếu và duyệt phiếu được tách biệt.</p></div>
+        <div><span>02 / KIỂM SOÁT</span><strong>Nhìn vào số dư</strong><p>Kiểm tra nguồn tiền trước khi ghi nhận khoản chi.</p></div>
+        <div><span>03 / TRUY VẾT</span><strong>Lần theo quyết định</strong><p>Tra cứu bút toán và lịch sử xử lý theo chi nhánh.</p></div>
       </section>
 
       <section className="landing-process" id="quy-trinh">
@@ -72,7 +54,7 @@ export default function Home() {
           <p className="landing-eyebrow">BÁO CÁO &amp; SỔ CÁI</p>
           <h2>Số liệu nằm trong tầm mắt</h2>
           <p>Tra cứu theo thời gian và chi nhánh, xem phát sinh trong kỳ và số dư lũy kế từ sổ cái.</p>
-          <Link className="action" href="/login">Đăng nhập hệ thống</Link>
+          <Link className="action" href="/contact">Trao đổi về FMP</Link>
         </div>
         <div className="closing-sheet" aria-hidden="true">
           <strong>Bảng cân đối thử</strong>
