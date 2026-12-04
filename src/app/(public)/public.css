@@ -585,3 +585,58 @@
   .process-screen-row { font-size: 8px; }
   .closing-sheet { padding: 16px; }
 }
+
+/* Editorial first impression; keep the employee workspace untouched. */
+.public-site header { background: #fff; }
+.public-site main:has(.fmp-landing-hero) { background: #fff; }
+.fmp-landing-hero {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 5vw, 90px);
+  min-height: 840px;
+  padding-top: 78px;
+  padding-bottom: 105px;
+  background: radial-gradient(ellipse 45% 53% at 16% 68%, #f9dcef 0%, transparent 85%),
+    radial-gradient(ellipse 42% 43% at 79% 12%, #e7e6ff 0%, transparent 85%),
+    radial-gradient(ellipse 50% 35% at 68% 97%, #e8eafa 0%, transparent 80%), #fff;
+}
+.fmp-landing-hero::before {
+  inset: auto 0 0;
+  height: 33%;
+  filter: none;
+  background: linear-gradient(to top, rgba(255,255,255,.6), transparent);
+}
+.landing-copy { align-self: center; }
+.landing-copy h1 { font-size: clamp(46px, 5.3vw, 83px); line-height: 1.04; letter-spacing: -.065em; }
+.landing-copy h1 span { color: #6a48a6; font: italic 400 .96em/1.13 Georgia, 'Times New Roman', serif; letter-spacing: -.07em; }
+.landing-copy .landing-lead { color: #3f3752; font-size: 17px; max-width: 470px; }
+.landing-copy .hero-actions { align-items: stretch; }
+.landing-copy .action { background: #292036; box-shadow: 0 12px 28px rgba(41,32,54,.15); }
+.landing-copy .action:hover { background: #4c376a; }
+.landing-copy .action span { margin-left: 12px; font-size: 17px; line-height: 1; }
+.landing-copy .action-secondary { background: rgba(255,255,255,.7); }
+.landing-note { display: inline-block; margin-top: 7px; }
+.landing-benefits {
+  background: #f3f1f9;
+  padding-top: 38px;
+  padding-bottom: 41px;
+  gap: 30px;
+}
+.landing-benefits div + div { border-color: #dcd7e9; }
+.landing-benefits span { display: block; margin-bottom: 15px; color: #7d6b9f; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+.landing-benefits strong { font-size: 20px; letter-spacing: -.035em; }
+.landing-benefits p { font-size: 13px; }
+.landing-process { padding-top: 130px; padding-bottom: 130px; }
+.landing-closing { background: #fbf7fc; }
+.landing-closing::before { opacity: .55; }
+@media (max-width: 960px) {
+  .fmp-landing-hero { grid-template-columns: 1fr; min-height: auto; gap: 50px; padding: 76px 5% 80px; }
+  .landing-copy { max-width: 680px; }
+  .fmp-landing-hero > section { max-width: 700px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 620px) {
+  .fmp-landing-hero { padding: 50px 5% 75px; gap: 43px; }
+  .landing-copy h1 { font-size: clamp(41px, 10.4vw, 64px); }
+  .landing-copy .landing-lead { font-size: 15px; }
+  .landing-benefits div + div { border-color: #dcd7e9; }
+  .landing-process { padding-block: 85px; }
+}
